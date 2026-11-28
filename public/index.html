@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Iniciar Sesión — Vacunikids</title>
-  <link rel="icon" href="logo vacunikids.png" type="image/png">
+  <link rel="icon" href="/assets/img/logo-vacunikids.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
   <!-- Fondo decorativo luminoso en blanco y turquesa -->
@@ -27,7 +27,7 @@
       <aside class="brand-panel">
         <div class="brand-top">
           <div class="logo-mark">
-            <img src="logo vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
+            <img src="/assets/img/logo-vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
           </div>
           <span class="brand-name">Vacuni<span>Kids</span></span>
         </div>
@@ -74,7 +74,7 @@
         <div class="form-header">
           <div class="mobile-brand">
             <div class="logo-mark small">
-              <img src="logo vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
+              <img src="/assets/img/logo-vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
             </div>
             <span class="brand-name">Vacuni<span>Kids</span></span>
           </div>
@@ -171,16 +171,11 @@
             <span class="btn-text">Ingresar</span>
             <span class="btn-spinner" aria-hidden="true" hidden></span>
           </button>
-
-          <!-- Divisor -->
-          <div class="divider" role="separator">
-            <span>o continúa con</span>
-          </div>
-
+        </form>
 
         <p class="signup-prompt">
           ¿Aún no tienes una cuenta?
-          <a href="registro.html" id="register-btn" class="text-link strong">Crear cuenta</a>
+          <a href="/registro.html" id="register-btn" class="text-link strong">Crear cuenta</a>
         </p>
       </div>
     </section>
@@ -237,6 +232,6 @@
     </div>
   </div>
 
-  <script src="script.js"></script>
+  <script type="module" src="/js/login.main.js"></script>
 </body>
 </html>
