@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crear Cuenta — Vacunikids</title>
+  <link rel="icon" href="logo vacunikids.png" type="image/png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Fondo decorativo luminoso en blanco y turquesa -->
+  <div class="bg-decoration" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="login-wrapper">
+    <section class="login-card register-card" aria-labelledby="register-title">
+      <!-- Panel izquierdo: Identidad visual VacuniKids -->
+      <aside class="brand-panel">
+        <div class="brand-top">
+          <div class="logo-mark">
+            <img src="logo vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
+          </div>
+          <span class="brand-name">Vacuni<span>Kids</span></span>
+        </div>
+
+        <div class="brand-content">
+          <span class="badge-pill">
+            <span class="badge-dot"></span>
+            Nuevo registro
+          </span>
+          <h2>Únete a VacuniKids</h2>
+          <p>
+            Crea tu cuenta para llevar el calendario de vacunación, recordatorios oportunos y el historial infantil de 0 a 12 años en un solo lugar.
+          </p>
+
+          <!-- Tarjeta visual decorativa -->
+          <div class="preview-widget" aria-hidden="true">
+            <div class="widget-header">
+              <div class="widget-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                </svg>
+              </div>
+              <div>
+                <p class="widget-title">Control pediátrico</p>
+                <p class="widget-sub">Seguimiento claro para niños de 0 a 12 años</p>
+              </div>
+            </div>
+            <div class="widget-bars">
+              <span class="bar bar-1"></span>
+              <span class="bar bar-2"></span>
+              <span class="bar bar-3"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-footer">
+          <p>© 2026 Vacunikids · Todos los derechos reservados</p>
+        </div>
+      </aside>
+
+      <!-- Panel derecho: Formulario de creación de cuenta -->
+      <div class="form-panel form-panel-register">
+        <div class="form-header">
+          <div class="mobile-brand">
+            <div class="logo-mark small">
+              <img src="logo vacunikids.png" alt="Logo VacuniKids" class="brand-logo-img" />
+            </div>
+            <span class="brand-name">Vacuni<span>Kids</span></span>
+          </div>
+
+          <h1 id="register-title">Crear cuenta</h1>
+          <p class="form-subtitle">Completa tus datos para registrarte en VacuniKids.</p>
+        </div>
+
+        <!-- Alerta dinámica de estado -->
+        <div id="status-banner" class="status-banner" role="alert" aria-live="polite" hidden></div>
+
+        <form id="register-form" class="login-form register-form" novalidate>
+          <!-- Nombre y Apellido -->
+          <div class="field-row">
+            <div class="field-group">
+              <label for="first-name">Nombre</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="first-name"
+                  name="firstName"
+                  placeholder="Ej. Allison"
+                  autocomplete="given-name"
+                  required
+                />
+              </div>
+              <p class="field-error" id="first-name-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field-group">
+              <label for="last-name">Apellido</label>
+              <div class="input-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="last-name"
+                  name="lastName"
+                  placeholder="Ej. Cameron"
+                  autocomplete="family-name"
+                  required
+                />
+              </div>
+              <p class="field-error" id="last-name-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <!-- Correo electrónico -->
+          <div class="field-group">
+            <label for="reg-email">Correo electrónico</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="3" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="gregoryhouse@correo.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <p class="field-error" id="reg-email-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Tipo de cuenta -->
+          <div class="field-group">
+            <label for="account-role">Tipo de cuenta</label>
+            <div class="input-wrapper select-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+              </span>
+              <select id="account-role" name="role" required>
+                <option value="" disabled selected>Selecciona un rol</option>
+                <option value="representante">Padre / Madre o Representante</option>
+                <option value="salud">Personal de salud / Pediatra</option>
+              </select>
+              <span class="select-chevron" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </span>
+            </div>
+            <p class="field-error" id="account-role-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Contraseña -->
+          <div class="field-group">
+            <label for="reg-password">Contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="18" height="11" x="3" y="11" rx="2.5" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="Mínimo 6 caracteres"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-toggle-password="reg-password"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" x2="22" y1="2" y2="22" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="reg-password-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Confirmar contraseña -->
+          <div class="field-group">
+            <label for="reg-confirm-password">Confirmar contraseña</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="reg-confirm-password"
+                name="confirmPassword"
+                placeholder="Repite tu contraseña"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                data-toggle-password="reg-confirm-password"
+                aria-label="Mostrar contraseña"
+                aria-pressed="false"
+              >
+                <svg class="icon-eye" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="icon-eye-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" hidden>
+                  <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c6.5 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                  <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3.5 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                  <line x1="2" x2="22" y1="2" y2="22" />
+                </svg>
+              </button>
+            </div>
+            <p class="field-error" id="reg-confirm-password-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Aceptación de términos -->
+          <div class="field-group terms-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="accept-terms" name="acceptTerms" />
+              <span class="custom-checkbox" aria-hidden="true">
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path d="M2.5 6.2L4.8 8.5L9.5 3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>Acepto los términos de uso y la política de privacidad</span>
+            </label>
+            <p class="field-error" id="terms-error" aria-live="polite"></p>
+          </div>
+
+          <!-- Botón principal -->
+          <button type="submit" id="reg-submit-btn" class="btn-primary">
+            <span class="btn-text">Crear cuenta</span>
+            <span class="btn-spinner" aria-hidden="true" hidden></span>
+          </button>
+        </form>
+
+        <p class="signup-prompt">
+          ¿Ya tienes una cuenta?
+          <a href="index.html" class="text-link strong">Iniciar sesión</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
