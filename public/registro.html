@@ -153,30 +153,54 @@
             <p class="field-error" id="reg-email-error" aria-live="polite"></p>
           </div>
 
-          <!-- Tipo de cuenta -->
-          <div class="field-group">
-            <label for="account-role">Tipo de cuenta</label>
-            <div class="input-wrapper select-wrapper">
-              <span class="input-icon" aria-hidden="true">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                  <circle cx="9" cy="7" r="4" />
-                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                </svg>
-              </span>
-              <select id="account-role" name="role" required>
-                <option value="" disabled selected>Selecciona un rol</option>
-                <option value="representante">Padre / Madre o Representante</option>
-                <option value="salud">Personal de salud / Pediatra</option>
-              </select>
-              <span class="select-chevron" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m6 9 6 6 6-6" />
-                </svg>
-              </span>
+          <!-- Género y Tipo de cuenta (fijo: Licenciado / Licenciada) -->
+          <div class="field-row">
+            <div class="field-group">
+              <label for="gender">Género</label>
+              <div class="input-wrapper select-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="4" />
+                    <path d="M20 21a8 8 0 0 0-16 0" />
+                  </svg>
+                </span>
+                <select id="gender" name="gender" required>
+                  <option value="" disabled selected>Selecciona</option>
+                  <option value="masculino">Masculino</option>
+                  <option value="femenino">Femenino</option>
+                </select>
+                <span class="select-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6" />
+                  </svg>
+                </span>
+              </div>
+              <p class="field-error" id="gender-error" aria-live="polite"></p>
             </div>
-            <p class="field-error" id="account-role-error" aria-live="polite"></p>
+
+            <div class="field-group">
+              <label for="account-role-display">Tipo de cuenta</label>
+              <div class="input-wrapper role-readonly-wrapper">
+                <span class="input-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                  </svg>
+                </span>
+                <input
+                  type="text"
+                  id="account-role-display"
+                  class="role-readonly-input"
+                  value="Licenciado"
+                  readonly
+                  aria-readonly="true"
+                />
+                <input type="hidden" id="account-role" name="role" value="licenciado" />
+              </div>
+              <p class="field-error" id="account-role-error" aria-live="polite"></p>
+            </div>
           </div>
 
           <!-- Contraseña -->

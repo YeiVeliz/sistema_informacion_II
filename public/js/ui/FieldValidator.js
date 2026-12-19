@@ -1,4 +1,6 @@
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ADMIN_LOGIN_IDENTIFIER = "administrador";
+const VALID_GENDERS = ["masculino", "femenino"];
 
 /**
  * Validadores de campos en el cliente (SRP + OCP).
@@ -7,6 +9,14 @@ export const FieldValidator = Object.freeze({
   email(value) {
     const trimmed = value.trim();
     if (!trimmed) return "Ingresa tu correo electrónico.";
+    if (!EMAIL_PATTERN.test(trimmed)) return "Ingresa un correo electrónico válido.";
+    return "";
+  },
+
+  loginIdentifier(value) {
+    const trimmed = value.trim();
+    if (!trimmed) return "Ingresa tu correo electrónico.";
+    if (trimmed.toLowerCase() === ADMIN_LOGIN_IDENTIFIER) return "";
     if (!EMAIL_PATTERN.test(trimmed)) return "Ingresa un correo electrónico válido.";
     return "";
   },
@@ -21,8 +31,14 @@ export const FieldValidator = Object.freeze({
     return value.trim().length >= 2 ? "" : `Ingresa tu ${label} (mínimo 2 caracteres).`;
   },
 
+  gender(value) {
+    return VALID_GENDERS.includes(value) ? "" : "Selecciona tu género.";
+  },
+
   role(value) {
-    return value ? "" : "Selecciona un tipo de cuenta.";
+    return value === "licenciado"
+      ? ""
+      : "Solo se permite crear cuentas con el rol de licenciado.";
   },
 
   confirmPassword(password, confirm) {

@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { User } from "../domain/entities/User.js";
+import { User, USER_GENDERS, USER_ROLES } from "../domain/entities/User.js";
 import { LoginUserUseCase } from "../application/use-cases/LoginUserUseCase.js";
 import { RegisterUserUseCase } from "../application/use-cases/RegisterUserUseCase.js";
 import { GetCurrentUserUseCase } from "../application/use-cases/GetCurrentUserUseCase.js";
@@ -50,9 +50,29 @@ export function createContainer(overrides = {}) {
 
   const authMiddleware = createAuthMiddleware(tokenService);
 
+  async function ensureAdminUser() {
+    const existingAdmin = await userRepository.findByEmail(config.adminAccount.email);
+    if (existingAdmin) return existingAdmin;
+
+    const adminPasswordHash = await passwordHasher.hash(config.adminAccount.password);
+    const adminUser = new User({
+      id: crypto.randomUUID(),
+      firstName: config.adminAccount.firstName,
+      lastName: config.adminAccount.lastName,
+      email: config.adminAccount.email,
+      role: USER_ROLES.ADMIN,
+      gender: USER_GENDERS.MASCULINO,
+      passwordHash: adminPasswordHash,
+    });
+
+    return userRepository.save(adminUser);
+  }
+
   async function seedDemoUserIfEmpty() {
-    const total = await userRepository.count();
-    if (total > 0) return;
+    const initialTotal = await userRepository.count();
+    await ensureAdminUser();
+
+    if (initialTotal > 0) return;
 
     const demoPasswordHash = await passwordHasher.hash("Vacuni2026");
     const demoUser = new User({
@@ -60,7 +80,8 @@ export function createContainer(overrides = {}) {
       firstName: "Gregory",
       lastName: "House",
       email: "demo@vacunikids.com",
-      role: "salud",
+      role: USER_ROLES.LICENCIADO,
+      gender: USER_GENDERS.MASCULINO,
       passwordHash: demoPasswordHash,
     });
 
@@ -77,6 +98,7 @@ export function createContainer(overrides = {}) {
     recoverPasswordUseCase,
     authController,
     authMiddleware,
+    ensureAdminUser,
     seedDemoUserIfEmpty,
   };
 }

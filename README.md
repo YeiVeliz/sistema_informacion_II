@@ -106,8 +106,8 @@ npm start
 npm test
 ```
 
-> **Cuenta demo inicial** (creada automáticamente si `data/users.json` está vacío):
-> - **Correo:** `demo@vacunikids.com`
-> - **Contraseña:** `Vacuni2026`
+> **Credenciales iniciales:**
+> - **Administrador:** Correo `administrador` · Contraseña `123456`
+> - **Licenciado demo** (creado automáticamente si `data/users.json` está vacío): Correo `demo@vacunikids.com` · Contraseña `Vacuni2026`
 >
-> También puedes crear nuevas cuentas desde `/registro.html` e iniciar sesión inmediatamente con ellas.
+> Las nuevas cuentas creadas desde `/registro.html` se registran automáticamente con el rol de **Licenciado**.

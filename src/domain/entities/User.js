@@ -2,23 +2,42 @@
  * Entidad de dominio: User (SRP)
  * Representa un usuario del sistema VacuniKids y encapsula su transformación segura a DTO público.
  */
-export const VALID_ROLES = Object.freeze(["representante", "salud"]);
+export const USER_ROLES = Object.freeze({
+  ADMIN: "administrador",
+  LICENCIADO: "licenciado",
+});
+
+export const USER_GENDERS = Object.freeze({
+  MASCULINO: "masculino",
+  FEMENINO: "femenino",
+});
+
+export const REGISTERABLE_ROLES = Object.freeze([USER_ROLES.LICENCIADO]);
+export const VALID_ROLES = Object.freeze([USER_ROLES.ADMIN, USER_ROLES.LICENCIADO]);
+export const VALID_GENDERS = Object.freeze([
+  USER_GENDERS.MASCULINO,
+  USER_GENDERS.FEMENINO,
+]);
 
 export class User {
   constructor({
     id,
     firstName,
-    lastName,
+    lastName = "",
     email,
     role,
+    gender = null,
     passwordHash,
     createdAt = new Date().toISOString(),
   }) {
     this.id = id;
-    this.firstName = firstName.trim();
-    this.lastName = lastName.trim();
+    this.firstName = (firstName ?? "").trim();
+    this.lastName = (lastName ?? "").trim();
     this.email = email.trim().toLowerCase();
     this.role = role;
+    this.gender = typeof gender === "string" && gender.trim()
+      ? gender.trim().toLowerCase()
+      : null;
     this.passwordHash = passwordHash;
     this.createdAt = createdAt;
   }
@@ -38,6 +57,7 @@ export class User {
       fullName: this.fullName,
       email: this.email,
       role: this.role,
+      gender: this.gender,
       createdAt: this.createdAt,
     };
   }
@@ -52,6 +72,7 @@ export class User {
       lastName: this.lastName,
       email: this.email,
       role: this.role,
+      gender: this.gender,
       passwordHash: this.passwordHash,
       createdAt: this.createdAt,
     };

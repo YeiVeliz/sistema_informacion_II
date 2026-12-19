@@ -1,10 +1,10 @@
 import crypto from "node:crypto";
-import { User } from "../../domain/entities/User.js";
+import { User, USER_ROLES } from "../../domain/entities/User.js";
 import { ConflictError } from "../../domain/errors/AppError.js";
 import { AuthValidators } from "../../domain/validators/AuthValidators.js";
 
 /**
- * Caso de uso: Registrar un nuevo usuario (SRP + DIP).
+ * Caso de uso: Registrar un nuevo usuario con rol de licenciado (SRP + DIP).
  */
 export class RegisterUserUseCase {
   constructor({ userRepository, passwordHasher }) {
@@ -16,7 +16,8 @@ export class RegisterUserUseCase {
     firstName,
     lastName,
     email,
-    role,
+    role = USER_ROLES.LICENCIADO,
+    gender,
     password,
     confirmPassword,
     acceptTerms,
@@ -26,6 +27,7 @@ export class RegisterUserUseCase {
       lastName,
       email,
       role,
+      gender,
       password,
       confirmPassword,
       acceptTerms,
@@ -44,7 +46,8 @@ export class RegisterUserUseCase {
       firstName,
       lastName,
       email: normalizedEmail,
-      role,
+      role: USER_ROLES.LICENCIADO,
+      gender: gender.trim().toLowerCase(),
       passwordHash,
     });
 

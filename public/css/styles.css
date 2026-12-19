@@ -459,6 +459,31 @@ body {
   color: #9cb2b6;
 }
 
+.role-readonly-input {
+  background: var(--surface-soft) !important;
+  color: var(--turquoise-700) !important;
+  font-weight: 600;
+  padding-right: 16px !important;
+  cursor: default;
+}
+
+.role-readonly-wrapper .input-icon {
+  color: var(--turquoise-600);
+}
+
+.role-pill-tag {
+  position: absolute;
+  right: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--turquoise-100);
+  color: var(--turquoise-700);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  pointer-events: none;
+}
+
 .select-chevron {
   position: absolute;
   right: 14px;

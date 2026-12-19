@@ -8,6 +8,7 @@ import { UserRepository } from "../src/domain/interfaces/UserRepository.js";
 import { JsonUserRepository } from "../src/infrastructure/repositories/JsonUserRepository.js";
 import { createContainer } from "../src/main/container.js";
 import { createApp } from "../src/main/app.js";
+import { GreetingFormatter } from "../public/js/ui/GreetingFormatter.js";
 
 /**
  * Repositorio en memoria para probar casos de uso sin disco (demuestra LSP + DIP).
@@ -41,7 +42,7 @@ class InMemoryUserRepository extends UserRepository {
 }
 
 describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () => {
-  it("permite registrar un usuario, iniciar sesión y obtener su perfil", async () => {
+  it("permite registrar un licenciado con género, iniciar sesión y obtener su perfil", async () => {
     const container = createContainer({
       userRepository: new InMemoryUserRepository(),
     });
@@ -50,7 +51,7 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
       firstName: "Allison",
       lastName: "Cameron",
       email: "allison@vacunikids.com",
-      role: "salud",
+      gender: "femenino",
       password: "Password123",
       confirmPassword: "Password123",
       acceptTerms: true,
@@ -58,6 +59,8 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
 
     assert.equal(registered.user.email, "allison@vacunikids.com");
     assert.equal(registered.user.fullName, "Allison Cameron");
+    assert.equal(registered.user.role, "licenciado");
+    assert.equal(registered.user.gender, "femenino");
     assert.equal(registered.user.passwordHash, undefined);
 
     const loginResult = await container.loginUserUseCase.execute({
@@ -68,24 +71,111 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
 
     assert.ok(loginResult.token);
     assert.equal(loginResult.user.id, registered.user.id);
+    assert.equal(loginResult.user.role, "licenciado");
+    assert.equal(loginResult.user.gender, "femenino");
 
     const claims = container.tokenService.verify(loginResult.token);
     assert.equal(claims.sub, registered.user.id);
 
     const profile = await container.getCurrentUserUseCase.execute(claims.sub);
     assert.equal(profile.user.email, "allison@vacunikids.com");
+    assert.equal(profile.user.gender, "femenino");
   });
 
-  it("rechaza contraseña incorrecta y correo duplicado", async () => {
+  it("genera el saludo correcto según rol y género (hombre, mujer y administrador)", () => {
+    assert.equal(
+      GreetingFormatter.formatWelcomeMessage({
+        role: "administrador",
+        fullName: "Administrador",
+        gender: "masculino",
+      }),
+      "Bienvenido administrador"
+    );
+
+    assert.equal(
+      GreetingFormatter.formatWelcomeMessage({
+        role: "licenciado",
+        fullName: "Gregory House",
+        gender: "masculino",
+      }),
+      "Bienvenido licenciado, Gregory House"
+    );
+
+    assert.equal(
+      GreetingFormatter.formatWelcomeMessage({
+        role: "licenciado",
+        fullName: "Allison Cameron",
+        gender: "femenino",
+      }),
+      "Bienvenida licenciada, Allison Cameron"
+    );
+
+    assert.equal(
+      GreetingFormatter.formatRoleLabel({ role: "licenciado", gender: "femenino" }),
+      "Licenciada"
+    );
+    assert.equal(
+      GreetingFormatter.formatRoleLabel({ role: "licenciado", gender: "masculino" }),
+      "Licenciado"
+    );
+  });
+
+  it("permite iniciar sesión al administrador con administrador / 123456", async () => {
     const container = createContainer({
       userRepository: new InMemoryUserRepository(),
     });
+    await container.ensureAdminUser();
+
+    const loginResult = await container.loginUserUseCase.execute({
+      email: "administrador",
+      password: "123456",
+    });
+
+    assert.ok(loginResult.token);
+    assert.equal(loginResult.user.email, "administrador");
+    assert.equal(loginResult.user.role, "administrador");
+  });
+
+  it("rechaza género inválido, rol distinto a licenciado, contraseña incorrecta y correo duplicado", async () => {
+    const container = createContainer({
+      userRepository: new InMemoryUserRepository(),
+    });
+
+    await assert.rejects(
+      () =>
+        container.registerUserUseCase.execute({
+          firstName: "Fake",
+          lastName: "Admin",
+          email: "fakeadmin@vacunikids.com",
+          role: "administrador",
+          gender: "masculino",
+          password: "Secret123",
+          confirmPassword: "Secret123",
+          acceptTerms: true,
+        }),
+      { statusCode: 400 }
+    );
+
+    await assert.rejects(
+      () =>
+        container.registerUserUseCase.execute({
+          firstName: "Sin",
+          lastName: "Genero",
+          email: "singenero@vacunikids.com",
+          role: "licenciado",
+          password: "Secret123",
+          confirmPassword: "Secret123",
+          acceptTerms: true,
+        }),
+      { statusCode: 400 }
+    );
 
     await container.registerUserUseCase.execute({
       firstName: "James",
       lastName: "Wilson",
       email: "wilson@vacunikids.com",
-      role: "representante",
+      role: "licenciado",
+      gender: "masculino",
       password: "Secret123",
       confirmPassword: "Secret123",
       acceptTerms: true,
@@ -97,7 +187,8 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
           firstName: "James",
           lastName: "Wilson",
           email: "wilson@vacunikids.com",
-          role: "representante",
+          role: "licenciado",
+          gender: "masculino",
           password: "Secret123",
           confirmPassword: "Secret123",
           acceptTerms: true,
@@ -153,6 +244,30 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
     }
   });
 
+  it("permite iniciar sesión como administrador (administrador / 123456) y consultar /api/auth/me", async () => {
+    const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: "administrador",
+        password: "123456",
+      }),
+    });
+
+    assert.equal(loginRes.status, 200);
+    const loginJson = await loginRes.json();
+    assert.equal(loginJson.ok, true);
+    assert.equal(loginJson.data.user.email, "administrador");
+    assert.equal(loginJson.data.user.role, "administrador");
+
+    const meRes = await fetch(`${baseUrl}/api/auth/me`, {
+      headers: { Authorization: `Bearer ${loginJson.data.token}` },
+    });
+    assert.equal(meRes.status, 200);
+    const meJson = await meRes.json();
+    assert.equal(meJson.data.user.role, "administrador");
+  });
+
   it("permite iniciar sesión con el usuario demo inicial y consultar /api/auth/me", async () => {
     const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
       method: "POST",
@@ -169,6 +284,8 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
     assert.equal(loginJson.ok, true);
     assert.ok(loginJson.data.token);
     assert.equal(loginJson.data.user.email, "demo@vacunikids.com");
+    assert.equal(loginJson.data.user.role, "licenciado");
+    assert.equal(loginJson.data.user.gender, "masculino");
 
     const meRes = await fetch(`${baseUrl}/api/auth/me`, {
       headers: { Authorization: `Bearer ${loginJson.data.token}` },
@@ -188,7 +305,7 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
     assert.equal(badToken.status, 401);
   });
 
-  it("registra un usuario nuevo en JSON y luego permite autenticarse", async () => {
+  it("registra una licenciada nueva en JSON con género femenino y permite autenticarse", async () => {
     const regRes = await fetch(`${baseUrl}/api/auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -196,7 +313,8 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
         firstName: "Lisa",
         lastName: "Cuddy",
         email: "cuddy@vacunikids.com",
-        role: "salud",
+        role: "licenciado",
+        gender: "femenino",
         password: "Password2026",
         confirmPassword: "Password2026",
         acceptTerms: true,
@@ -204,6 +322,9 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
     });
 
     assert.equal(regRes.status, 201);
+    const regJson = await regRes.json();
+    assert.equal(regJson.data.user.role, "licenciado");
+    assert.equal(regJson.data.user.gender, "femenino");
 
     const loginRes = await fetch(`${baseUrl}/api/auth/login`, {
       method: "POST",
@@ -214,6 +335,8 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
       }),
     });
     assert.equal(loginRes.status, 200);
+    const loginJson = await loginRes.json();
+    assert.equal(loginJson.data.user.gender, "femenino");
 
     const recoverRes = await fetch(`${baseUrl}/api/auth/recover`, {
       method: "POST",

@@ -13,4 +13,10 @@ export const config = Object.freeze({
     process.env.USERS_DATA_FILE || path.join(ROOT_DIR, "data", "users.json"),
   publicDir: path.join(ROOT_DIR, "public"),
   seedDemoUser: process.env.SEED_DEMO_USER !== "false",
+  adminAccount: Object.freeze({
+    firstName: process.env.ADMIN_FIRST_NAME || "Administrador",
+    lastName: process.env.ADMIN_LAST_NAME || "",
+    email: (process.env.ADMIN_EMAIL || "administrador").trim().toLowerCase(),
+    password: process.env.ADMIN_PASSWORD || "123456",
+  }),
 });

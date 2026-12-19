@@ -1,3 +1,4 @@
+import path from "node:path";
 import express from "express";
 import { createAuthRoutes } from "../presentation/http/routes/authRoutes.js";
 import { errorHandlerMiddleware } from "../presentation/http/middlewares/ErrorHandlerMiddleware.js";
@@ -26,6 +27,11 @@ export function createApp({ container = createContainer(), publicDir = config.pu
       authMiddleware: container.authMiddleware,
     })
   );
+
+  // Ruta limpia para la vista de registro
+  app.get("/registro", (_req, res) => {
+    res.sendFile(path.join(publicDir, "registro.html"));
+  });
 
   // Archivos estáticos del frontend
   app.use(express.static(publicDir));

@@ -1,5 +1,6 @@
 import { API_CONFIG } from "../config/apiConfig.js";
 import { FieldValidator } from "../ui/FieldValidator.js";
+import { GreetingFormatter } from "../ui/GreetingFormatter.js";
 import { bindPasswordToggle } from "../ui/PasswordToggle.js";
 import { RecoveryModal } from "../ui/RecoveryModal.js";
 
@@ -40,7 +41,11 @@ export class LoginPageController {
 
     emailInput.addEventListener("input", () => {
       if (emailInput.closest(".field-group").classList.contains("has-error")) {
-        this.feedback.setFieldError(emailInput, emailError, FieldValidator.email(emailInput.value));
+        this.feedback.setFieldError(
+          emailInput,
+          emailError,
+          FieldValidator.loginIdentifier(emailInput.value)
+        );
       }
     });
 
@@ -58,7 +63,7 @@ export class LoginPageController {
       event.preventDefault();
       this.feedback.hideBanner();
 
-      const emailMsg = FieldValidator.email(emailInput.value);
+      const emailMsg = FieldValidator.loginIdentifier(emailInput.value);
       const passwordMsg = FieldValidator.password(passwordInput.value);
 
       this.feedback.setFieldError(emailInput, emailError, emailMsg);
@@ -81,10 +86,8 @@ export class LoginPageController {
           remember: rememberInput?.checked ?? false,
         });
 
-        this.feedback.showBanner(
-          `¡Bienvenido a VacuniKids, ${result.user.firstName}! Redirigiendo...`,
-          "success"
-        );
+        const greeting = GreetingFormatter.formatWelcomeMessage(result.user);
+        this.feedback.showBanner(`¡${greeting}! Redirigiendo...`, "success");
 
         window.setTimeout(() => {
           window.location.href = API_CONFIG.pages.development;

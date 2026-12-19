@@ -1,13 +1,9 @@
 import { API_CONFIG } from "../config/apiConfig.js";
-
-const ROLE_LABELS = Object.freeze({
-  representante: "Padre / Madre o Representante",
-  salud: "Personal de salud / Pediatra",
-});
+import { GreetingFormatter } from "../ui/GreetingFormatter.js";
 
 /**
  * Controlador de la vista post-login "Aún en desarrollo" (SRP + DIP).
- * Verifica la sesión activa contra el backend y permite cerrar sesión.
+ * Verifica la sesión activa contra el backend y muestra el saludo según rol y género.
  */
 export class DevelopmentPageController {
   constructor({ authService }) {
@@ -15,7 +11,7 @@ export class DevelopmentPageController {
   }
 
   async init() {
-    const userNameEl = document.getElementById("user-fullname");
+    const devTitleEl = document.getElementById("dev-title");
     const userEmailEl = document.getElementById("user-email");
     const userRoleEl = document.getElementById("user-role");
     const logoutBtn = document.getElementById("logout-btn");
@@ -28,9 +24,9 @@ export class DevelopmentPageController {
         return;
       }
 
-      if (userNameEl) userNameEl.textContent = user.fullName;
+      if (devTitleEl) devTitleEl.textContent = GreetingFormatter.formatWelcomeMessage(user);
       if (userEmailEl) userEmailEl.textContent = user.email;
-      if (userRoleEl) userRoleEl.textContent = ROLE_LABELS[user.role] || user.role;
+      if (userRoleEl) userRoleEl.textContent = GreetingFormatter.formatRoleLabel(user);
       if (contentEl) contentEl.hidden = false;
     } catch {
       window.location.replace(API_CONFIG.pages.login);

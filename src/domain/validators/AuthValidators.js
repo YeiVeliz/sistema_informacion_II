@@ -1,7 +1,8 @@
-import { VALID_ROLES } from "../entities/User.js";
+import { REGISTERABLE_ROLES, USER_ROLES, VALID_GENDERS } from "../entities/User.js";
 import { ValidationError } from "../errors/AppError.js";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const ADMIN_LOGIN_IDENTIFIER = USER_ROLES.ADMIN;
 
 /**
  * Validadores de reglas de dominio para autenticación (SRP + OCP).
@@ -11,6 +12,20 @@ export class AuthValidators {
     const normalized = typeof email === "string" ? email.trim().toLowerCase() : "";
     if (!normalized) {
       return "Ingresa tu correo electrónico.";
+    }
+    if (!EMAIL_PATTERN.test(normalized)) {
+      return "Ingresa un correo electrónico válido.";
+    }
+    return "";
+  }
+
+  static validateLoginIdentifier(email) {
+    const normalized = typeof email === "string" ? email.trim().toLowerCase() : "";
+    if (!normalized) {
+      return "Ingresa tu correo electrónico.";
+    }
+    if (normalized === ADMIN_LOGIN_IDENTIFIER) {
+      return "";
     }
     if (!EMAIL_PATTERN.test(normalized)) {
       return "Ingresa un correo electrónico válido.";
@@ -36,16 +51,27 @@ export class AuthValidators {
     return "";
   }
 
-  static validateRole(role) {
-    if (!role || !VALID_ROLES.includes(role)) {
-      return "Selecciona un tipo de cuenta válido.";
+  static validateRegisterRole(role) {
+    if (role === undefined || role === null || role === "") {
+      return "";
+    }
+    if (!REGISTERABLE_ROLES.includes(role)) {
+      return "Solo se permite crear cuentas con el rol de licenciado.";
+    }
+    return "";
+  }
+
+  static validateGender(gender) {
+    const normalized = typeof gender === "string" ? gender.trim().toLowerCase() : "";
+    if (!normalized || !VALID_GENDERS.includes(normalized)) {
+      return "Selecciona tu género (Masculino o Femenino).";
     }
     return "";
   }
 
   static assertLoginInput({ email, password } = {}) {
     const errors = {};
-    const emailErr = AuthValidators.validateEmail(email);
+    const emailErr = AuthValidators.validateLoginIdentifier(email);
     const passwordErr = AuthValidators.validatePassword(password);
 
     if (emailErr) errors.email = emailErr;
@@ -61,6 +87,7 @@ export class AuthValidators {
     lastName,
     email,
     role,
+    gender,
     password,
     confirmPassword,
     acceptTerms,
@@ -70,13 +97,15 @@ export class AuthValidators {
     const firstNameErr = AuthValidators.validateName(firstName, "nombre");
     const lastNameErr = AuthValidators.validateName(lastName, "apellido");
     const emailErr = AuthValidators.validateEmail(email);
-    const roleErr = AuthValidators.validateRole(role);
+    const roleErr = AuthValidators.validateRegisterRole(role);
+    const genderErr = AuthValidators.validateGender(gender);
     const passwordErr = AuthValidators.validatePassword(password);
 
     if (firstNameErr) errors.firstName = firstNameErr;
     if (lastNameErr) errors.lastName = lastNameErr;
     if (emailErr) errors.email = emailErr;
     if (roleErr) errors.role = roleErr;
+    if (genderErr) errors.gender = genderErr;
     if (passwordErr) errors.password = passwordErr;
 
     if (confirmPassword !== undefined && password !== confirmPassword) {

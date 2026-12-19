@@ -2,8 +2,11 @@ import { API_CONFIG } from "../config/apiConfig.js";
 import { FieldValidator } from "../ui/FieldValidator.js";
 import { bindDeclarativePasswordToggles } from "../ui/PasswordToggle.js";
 
+const DEFAULT_REGISTER_ROLE = "licenciado";
+
 /**
  * Controlador de la vista de Creación de Cuenta (SRP + DIP).
+ * Todas las cuentas creadas desde este formulario se registran con el rol de licenciado.
  */
 export class RegisterPageController {
   constructor({ authService, feedback }) {
@@ -20,10 +23,20 @@ export class RegisterPageController {
     const firstNameInput = document.getElementById("first-name");
     const lastNameInput = document.getElementById("last-name");
     const regEmailInput = document.getElementById("reg-email");
-    const roleSelect = document.getElementById("account-role");
+    const genderSelect = document.getElementById("gender");
+    const roleDisplayInput = document.getElementById("account-role-display");
+    const roleInput = document.getElementById("account-role");
     const regPasswordInput = document.getElementById("reg-password");
     const confirmPasswordInput = document.getElementById("reg-confirm-password");
     const acceptTermsInput = document.getElementById("accept-terms");
+
+    // Actualiza la vista del rol (Licenciado / Licenciada) según el género elegido
+    genderSelect?.addEventListener("change", () => {
+      if (roleDisplayInput) {
+        roleDisplayInput.value =
+          genderSelect.value === "femenino" ? "Licenciada" : "Licenciado";
+      }
+    });
 
     const fieldRefs = {
       firstName: [
@@ -41,10 +54,10 @@ export class RegisterPageController {
         document.getElementById("reg-email-error"),
         () => FieldValidator.email(regEmailInput.value),
       ],
-      role: [
-        roleSelect,
-        document.getElementById("account-role-error"),
-        () => FieldValidator.role(roleSelect.value),
+      gender: [
+        genderSelect,
+        document.getElementById("gender-error"),
+        () => FieldValidator.gender(genderSelect.value),
       ],
       password: [
         regPasswordInput,
@@ -102,18 +115,21 @@ export class RegisterPageController {
 
       try {
         const email = regEmailInput.value.trim();
+        const gender = genderSelect.value;
         await this.authService.register({
           firstName: firstNameInput.value.trim(),
           lastName: lastNameInput.value.trim(),
           email,
-          role: roleSelect.value,
+          role: roleInput?.value || DEFAULT_REGISTER_ROLE,
+          gender,
           password: regPasswordInput.value,
           confirmPassword: confirmPasswordInput.value,
           acceptTerms: acceptTermsInput.checked,
         });
 
+        const roleWord = gender === "femenino" ? "licenciada" : "licenciado";
         this.feedback.showBanner(
-          `¡Cuenta creada con éxito, ${firstNameInput.value.trim()}! Redirigiendo al inicio de sesión...`,
+          `¡Cuenta de ${roleWord} creada con éxito, ${firstNameInput.value.trim()}! Redirigiendo al inicio de sesión...`,
           "success"
         );
 

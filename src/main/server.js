@@ -6,6 +6,8 @@ async function bootstrap() {
 
   if (config.seedDemoUser) {
     await container.seedDemoUserIfEmpty();
+  } else {
+    await container.ensureAdminUser();
   }
 
   app.listen(config.port, () => {
