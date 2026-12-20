@@ -1,6 +1,8 @@
 import path from "node:path";
 import express from "express";
 import { createAuthRoutes } from "../presentation/http/routes/authRoutes.js";
+import { createLicenciadoRoutes } from "../presentation/http/routes/licenciadoRoutes.js";
+import { createAdminRoutes } from "../presentation/http/routes/adminRoutes.js";
 import { errorHandlerMiddleware } from "../presentation/http/middlewares/ErrorHandlerMiddleware.js";
 import { config } from "./config.js";
 import { createContainer } from "./container.js";
@@ -28,9 +30,37 @@ export function createApp({ container = createContainer(), publicDir = config.pu
     })
   );
 
-  // Ruta limpia para la vista de registro
+  // Rutas clínicas (Licenciado y acceso global del Administrador)
+  app.use(
+    "/api/licenciado",
+    createLicenciadoRoutes({
+      licenciadoController: container.licenciadoController,
+      authMiddleware: container.authMiddleware,
+      requireLicenciadoMiddleware: container.requireLicenciadoMiddleware,
+    })
+  );
+
+  // Rutas exclusivas del Módulo de Administrador
+  app.use(
+    "/api/admin",
+    createAdminRoutes({
+      adminController: container.adminController,
+      authMiddleware: container.authMiddleware,
+      requireAdminMiddleware: container.requireAdminMiddleware,
+    })
+  );
+
+  // Rutas limpias para las vistas principales
   app.get("/registro", (_req, res) => {
     res.sendFile(path.join(publicDir, "registro.html"));
+  });
+
+  app.get("/licenciado", (_req, res) => {
+    res.sendFile(path.join(publicDir, "licenciado.html"));
+  });
+
+  app.get("/admin", (_req, res) => {
+    res.sendFile(path.join(publicDir, "admin.html"));
   });
 
   // Archivos estáticos del frontend

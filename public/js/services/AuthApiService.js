@@ -44,7 +44,7 @@ export class AuthApiService {
       });
       return response.data.user;
     } catch (error) {
-      if (error.status === 401) {
+      if (error.status === 401 || error.status === 403) {
         this.sessionStore.clear();
       }
       throw error;

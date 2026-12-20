@@ -1,0 +1,134 @@
+{
+  "vaccines": [
+    {
+      "id": "474fed29-3d8d-4936-ba2a-fe4a00e5b371",
+      "name": "BCG",
+      "description": "Vacuna contra formas graves de tuberculosis (meníngea y miliar).",
+      "recommendedDoses": 1,
+      "recommendedAge": "Recién nacido (0 meses)",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.739Z",
+      "updatedAt": "2026-12-20T15:17:37.739Z"
+    },
+    {
+      "id": "299d8710-be6b-456b-8ab2-9907f90bfde6",
+      "name": "Hepatitis B",
+      "description": "Protección contra la infección por el virus de la Hepatitis B.",
+      "recommendedDoses": 1,
+      "recommendedAge": "Recién nacido (primeras 24 horas)",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.749Z",
+      "updatedAt": "2026-12-20T15:17:37.749Z"
+    },
+    {
+      "id": "ed92080e-39c5-4462-9efd-4afaaedc36aa",
+      "name": "Pentavalente (DTP-HB-Hib)",
+      "description": "Protección contra difteria, tétanos, tos ferina, hepatitis B y Haemophilus influenzae tipo b.",
+      "recommendedDoses": 3,
+      "recommendedAge": "2, 4 y 6 meses (+ refuerzos)",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.759Z",
+      "updatedAt": "2026-12-20T15:17:37.759Z"
+    },
+    {
+      "id": "60634f6b-2c8d-4bf2-8d29-302a39c49ebe",
+      "name": "Polio Inactivada (IPV)",
+      "description": "Vacuna inactivada contra la poliomielitis.",
+      "recommendedDoses": 2,
+      "recommendedAge": "2 y 4 meses",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.769Z",
+      "updatedAt": "2026-12-20T15:17:37.769Z"
+    },
+    {
+      "id": "ea8660e1-44c3-4acf-a5e9-a052e741de30",
+      "name": "Polio Oral (OPV)",
+      "description": "Vacuna oral contra la poliomielitis (dosis y refuerzos).",
+      "recommendedDoses": 3,
+      "recommendedAge": "6 meses, 18 meses y 5 años",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.781Z",
+      "updatedAt": "2026-12-20T15:17:37.781Z"
+    },
+    {
+      "id": "c349cdbc-08b3-4acc-a395-fd8aa7cf81b1",
+      "name": "Rotavirus",
+      "description": "Prevención de gastroenteritis grave por rotavirus en lactantes.",
+      "recommendedDoses": 2,
+      "recommendedAge": "2 y 4 meses",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.796Z",
+      "updatedAt": "2026-12-20T15:17:37.796Z"
+    },
+    {
+      "id": "5274b625-fd3c-48df-89e3-51e0b8714ee4",
+      "name": "Neumococo Conjugada (PCV13)",
+      "description": "Protección contra neumonía, meningitis y otitis por neumococo.",
+      "recommendedDoses": 3,
+      "recommendedAge": "2, 4 y 12 meses",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.808Z",
+      "updatedAt": "2026-12-20T15:17:37.808Z"
+    },
+    {
+      "id": "dc8dfa9d-61e0-4e64-a3b8-0de1e1a72bd1",
+      "name": "Influenza Estacional",
+      "description": "Prevención de gripe estacional en población pediátrica.",
+      "recommendedDoses": 2,
+      "recommendedAge": "Desde los 6 meses (anual)",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.828Z",
+      "updatedAt": "2026-12-20T15:17:37.828Z"
+    },
+    {
+      "id": "de000f49-8937-463d-b872-f9dfc5f6119f",
+      "name": "Fiebre Amarilla",
+      "description": "Inmunización contra el virus de la fiebre amarilla.",
+      "recommendedDoses": 1,
+      "recommendedAge": "12 meses (1 año)",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.862Z",
+      "updatedAt": "2026-12-20T15:17:37.862Z"
+    },
+    {
+      "id": "4535b979-a9ee-4fc2-9f46-e955ed345afd",
+      "name": "SRP (Trivalente Viral)",
+      "description": "Protección contra sarampión, rubéola y parotiditis.",
+      "recommendedDoses": 2,
+      "recommendedAge": "12 meses y 5 años",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.880Z",
+      "updatedAt": "2026-12-20T15:17:37.880Z"
+    },
+    {
+      "id": "77dbda1a-fe5a-4d76-b61a-6f77592a3d74",
+      "name": "Toxoide Tetánico-Diftérico (Td)",
+      "description": "Refuerzo escolar contra tétanos y difteria.",
+      "recommendedDoses": 1,
+      "recommendedAge": "10 a 12 años",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.894Z",
+      "updatedAt": "2026-12-20T15:17:37.894Z"
+    },
+    {
+      "id": "2b705178-8525-4d24-8951-320861fd6aff",
+      "name": "Varicela",
+      "description": "Protección contra el virus varicela-zóster.",
+      "recommendedDoses": 2,
+      "recommendedAge": "12 meses y 4 a 6 años",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.909Z",
+      "updatedAt": "2026-12-20T15:17:37.909Z"
+    },
+    {
+      "id": "9894294e-19e6-4d63-880a-57839ed10536",
+      "name": "Hepatitis A",
+      "description": "Protección contra el virus de la Hepatitis A.",
+      "recommendedDoses": 2,
+      "recommendedAge": "12 y 18 meses",
+      "active": true,
+      "createdAt": "2026-12-20T15:17:37.920Z",
+      "updatedAt": "2026-12-20T15:17:37.920Z"
+    }
+  ]
+}

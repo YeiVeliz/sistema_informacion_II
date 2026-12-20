@@ -6,6 +6,8 @@ import path from "node:path";
 
 import { UserRepository } from "../src/domain/interfaces/UserRepository.js";
 import { JsonUserRepository } from "../src/infrastructure/repositories/JsonUserRepository.js";
+import { JsonVaccineRepository } from "../src/infrastructure/repositories/JsonVaccineRepository.js";
+import { JsonAuditLogRepository } from "../src/infrastructure/repositories/JsonAuditLogRepository.js";
 import { createContainer } from "../src/main/container.js";
 import { createApp } from "../src/main/app.js";
 import { GreetingFormatter } from "../public/js/ui/GreetingFormatter.js";
@@ -41,10 +43,24 @@ class InMemoryUserRepository extends UserRepository {
   }
 }
 
+class InMemoryAuditLogRepository {
+  constructor() {
+    this.logs = [];
+  }
+  async findAll() {
+    return this.logs;
+  }
+  async append(entry) {
+    this.logs.push(entry);
+    return entry;
+  }
+}
+
 describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () => {
   it("permite registrar un licenciado con género, iniciar sesión y obtener su perfil", async () => {
     const container = createContainer({
       userRepository: new InMemoryUserRepository(),
+      auditLogRepository: new InMemoryAuditLogRepository(),
     });
 
     const registered = await container.registerUserUseCase.execute({
@@ -123,6 +139,7 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
   it("permite iniciar sesión al administrador con administrador / 123456", async () => {
     const container = createContainer({
       userRepository: new InMemoryUserRepository(),
+      auditLogRepository: new InMemoryAuditLogRepository(),
     });
     await container.ensureAdminUser();
 
@@ -139,6 +156,7 @@ describe("Casos de uso de Autenticación (Pruebas unitarias con DIP/LSP)", () =>
   it("rechaza género inválido, rol distinto a licenciado, contraseña incorrecta y correo duplicado", async () => {
     const container = createContainer({
       userRepository: new InMemoryUserRepository(),
+      auditLogRepository: new InMemoryAuditLogRepository(),
     });
 
     await assert.rejects(
@@ -217,6 +235,8 @@ describe("API HTTP de VacuniKids (Pruebas de integración con JsonUserRepository
     const usersFile = path.join(tmpDir, "users.json");
     const container = createContainer({
       userRepository: new JsonUserRepository(usersFile),
+      vaccineRepository: new JsonVaccineRepository(path.join(tmpDir, "vaccines.json")),
+      auditLogRepository: new JsonAuditLogRepository(path.join(tmpDir, "audit_logs.json")),
     });
     await container.seedDemoUserIfEmpty();
 

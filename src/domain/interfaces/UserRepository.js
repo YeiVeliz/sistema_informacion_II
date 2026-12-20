@@ -5,6 +5,10 @@
  */
 
 export class UserReader {
+  async findAll() {
+    throw new Error("Método 'findAll' debe ser implementado.");
+  }
+
   async findByEmail(_email) {
     throw new Error("Método 'findByEmail' debe ser implementado.");
   }

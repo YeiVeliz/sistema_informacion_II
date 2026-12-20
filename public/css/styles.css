@@ -1087,3 +1087,310 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ==========================================================================
+  Botón selector de Modo Oscuro / Claro
+   ========================================================================== */
+.theme-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-subtle);
+  background: var(--surface-white);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px -8px rgba(15, 41, 46, 0.18);
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.theme-toggle-btn:hover {
+  border-color: var(--turquoise-400);
+  background: var(--turquoise-50);
+  color: var(--turquoise-700);
+  transform: translateY(-1px);
+}
+
+.theme-toggle-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.theme-toggle-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.theme-toggle-floating {
+  position: fixed;
+  top: 18px;
+  right: 20px;
+  z-index: 40;
+}
+
+.theme-toggle-compact {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+.theme-toggle-full {
+  width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.dev-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+  Modo Oscuro — Paleta Azul Rey (reemplaza el turquesa por azul rey)
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Superficies oscuras azul marino profundo */
+  --bg-page: #070d1a;
+  --surface-white: #0f172a;
+  --surface-soft: #16213a;
+  --surface-tint: #1b2a4a;
+
+  /* Espectro Azul Rey */
+  --turquoise-50: rgba(37, 99, 235, 0.16);
+  --turquoise-100: rgba(37, 99, 235, 0.28);
+  --turquoise-200: rgba(59, 130, 246, 0.42);
+  --turquoise-400: #60a5fa;
+  --turquoise-500: #2563eb;
+  --turquoise-600: #1d4ed8;
+  --turquoise-700: #93c5fd;
+
+  /* Tipografía y bordes en modo oscuro */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e2d4d;
+  --border-hover: #3b82f6;
+
+  /* Estados accesibles en fondo oscuro */
+  --error-text: #fda4af;
+  --error-bg: rgba(190, 18, 60, 0.18);
+  --error-border: rgba(244, 63, 94, 0.45);
+  --success-text: #93c5fd;
+  --success-bg: rgba(37, 99, 235, 0.18);
+  --success-border: rgba(59, 130, 246, 0.45);
+
+  /* Sombras y enfoque en azul rey */
+  --shadow-card: 0 24px 56px -16px rgba(2, 6, 23, 0.78), 0 4px 18px -4px rgba(37, 99, 235, 0.22);
+  --shadow-btn: 0 10px 24px -6px rgba(37, 99, 235, 0.52);
+  --focus-ring: 0 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+[data-theme="dark"] .orb-1 {
+  background: rgba(37, 99, 235, 0.28);
+}
+
+[data-theme="dark"] .orb-2 {
+  background: rgba(29, 78, 216, 0.24);
+}
+
+[data-theme="dark"] .orb-3 {
+  background: rgba(96, 165, 250, 0.16);
+}
+
+[data-theme="dark"] .login-card,
+[data-theme="dark"] .dev-card {
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .brand-panel {
+  background: linear-gradient(155deg, #0b1326 0%, #101e3f 54%, #172e63 100%);
+  border-right-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .brand-panel::before {
+  background-image: radial-gradient(rgba(96, 165, 250, 0.22) 1px, transparent 1px);
+}
+
+[data-theme="dark"] .logo-mark {
+  background: #ffffff;
+  border-color: rgba(96, 165, 250, 0.55);
+  box-shadow: 0 8px 20px -6px rgba(37, 99, 235, 0.45);
+}
+
+[data-theme="dark"] .brand-name span,
+[data-theme="dark"] .text-link {
+  color: var(--turquoise-400);
+}
+
+[data-theme="dark"] .text-link:hover {
+  color: var(--turquoise-700);
+}
+
+[data-theme="dark"] .preview-widget {
+  background: rgba(15, 23, 42, 0.78);
+  border-color: rgba(59, 130, 246, 0.32);
+  box-shadow: 0 12px 28px -10px rgba(2, 6, 23, 0.55);
+}
+
+[data-theme="dark"] .badge-pill {
+  background: rgba(15, 23, 42, 0.86);
+  border-color: rgba(59, 130, 246, 0.45);
+  color: var(--turquoise-700);
+}
+
+[data-theme="dark"] .widget-icon,
+[data-theme="dark"] .modal-icon,
+[data-theme="dark"] .dev-icon {
+  color: var(--turquoise-400);
+}
+
+[data-theme="dark"] .input-wrapper input,
+[data-theme="dark"] .input-wrapper select,
+[data-theme="dark"] .input-wrapper textarea {
+  background: #0c1426;
+  color: var(--text-primary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .input-wrapper input::placeholder,
+[data-theme="dark"] .input-wrapper textarea::placeholder,
+[data-theme="dark"] .input-wrapper select:invalid {
+  color: #64748b;
+}
+
+[data-theme="dark"] .input-wrapper input:focus,
+[data-theme="dark"] .input-wrapper select:focus,
+[data-theme="dark"] .input-wrapper textarea:focus {
+  background: #131f38;
+  border-color: var(--turquoise-500);
+}
+
+[data-theme="dark"] .input-wrapper select option {
+  background: #0f172a;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .input-wrapper:focus-within .input-icon,
+[data-theme="dark"] .input-wrapper:focus-within .select-chevron,
+[data-theme="dark"] .toggle-password:hover {
+  color: var(--turquoise-400);
+}
+
+[data-theme="dark"] .field-group.has-error .input-wrapper input,
+[data-theme="dark"] .field-group.has-error .input-wrapper select,
+[data-theme="dark"] .field-group.has-error .input-wrapper textarea {
+  background: rgba(190, 18, 60, 0.14);
+  border-color: #fb7185;
+}
+
+[data-theme="dark"] .custom-checkbox {
+  border-color: #334870;
+  background: #0c1426;
+}
+
+[data-theme="dark"] .btn-primary {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-primary:hover {
+  box-shadow: 0 14px 28px -8px rgba(37, 99, 235, 0.65);
+}
+
+[data-theme="dark"] .btn-secondary {
+  background: #131f38;
+  color: var(--text-secondary);
+  border-color: var(--border-subtle);
+}
+
+[data-theme="dark"] .btn-secondary:hover {
+  background: #1b2b4d;
+  color: var(--text-primary);
+  border-color: var(--turquoise-500);
+}
+
+[data-theme="dark"] .modal-overlay {
+  background: rgba(2, 6, 23, 0.7);
+}
+
+[data-theme="dark"] .dev-header {
+  background: linear-gradient(135deg, #0f172a 0%, #152240 100%);
+}
+
+[data-theme="dark"] .dev-footer {
+  background: #0c1426;
+}
+
+[data-theme="dark"] .role-readonly-input {
+  background: var(--surface-soft) !important;
+  color: var(--turquoise-700) !important;
+}
+
+/* ==========================================================================
+  Mejoras Responsive para Tablets y Celulares
+   ========================================================================== */
+@media (max-width: 960px) {
+  .brand-panel {
+    padding: 32px 28px;
+  }
+
+  .form-panel {
+    padding: 38px 34px 34px;
+  }
+}
+
+@media (max-width: 640px) {
+  body {
+    padding: 68px 14px 20px;
+  }
+
+  .theme-toggle-floating {
+    top: 12px;
+    right: 14px;
+    height: 38px;
+    padding: 0 12px;
+    font-size: 0.8rem;
+  }
+
+  .form-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .input-wrapper input,
+  .input-wrapper select,
+  .input-wrapper textarea {
+    font-size: 16px; /* Evita zoom automático en iOS/Android al enfocar */
+  }
+
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-card {
+    padding: 22px 18px;
+    border-radius: 20px 20px 14px 14px;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  .modal-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-actions .btn-secondary {
+    order: 2;
+  }
+}

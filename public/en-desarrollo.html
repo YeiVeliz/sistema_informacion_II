@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aún en desarrollo — Vacunikids</title>
+  <script>
+    (function(){try{var t=localStorage.getItem("vacunikids_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}})();
+  </script>
   <link rel="icon" href="/assets/img/logo-vacunikids.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,14 +34,21 @@
           <span class="brand-name">Vacuni<span>Kids</span></span>
         </div>
 
-        <button type="button" id="logout-btn" class="btn-logout">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-            <polyline points="16 17 21 12 16 7" />
-            <line x1="21" x2="9" y1="12" y2="12" />
-          </svg>
-          <span>Cerrar sesión</span>
-        </button>
+        <div class="dev-header-actions">
+          <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Cambiar a modo oscuro">
+            <span class="theme-toggle-icon" data-theme-icon></span>
+            <span data-theme-label>Modo oscuro</span>
+          </button>
+
+          <button type="button" id="logout-btn" class="btn-logout">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" x2="9" y1="12" y2="12" />
+            </svg>
+            <span>Cerrar sesión</span>
+          </button>
+        </div>
       </header>
 
       <div class="dev-body">

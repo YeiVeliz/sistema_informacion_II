@@ -41,6 +41,11 @@ export class JsonUserRepository extends UserRepository {
     await fs.rename(tmpPath, this.filePath);
   }
 
+  async findAll() {
+    const { users } = await this.#readData();
+    return users.map((record) => new User(record));
+  }
+
   async findByEmail(email) {
     const normalized = email.trim().toLowerCase();
     const { users } = await this.#readData();

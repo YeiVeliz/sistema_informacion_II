@@ -7,9 +7,10 @@ import { AuthValidators } from "../../domain/validators/AuthValidators.js";
  * Caso de uso: Registrar un nuevo usuario con rol de licenciado (SRP + DIP).
  */
 export class RegisterUserUseCase {
-  constructor({ userRepository, passwordHasher }) {
+  constructor({ userRepository, passwordHasher, auditLogger = null }) {
     this.userRepository = userRepository;
     this.passwordHasher = passwordHasher;
+    this.auditLogger = auditLogger;
   }
 
   async execute({
@@ -52,6 +53,14 @@ export class RegisterUserUseCase {
     });
 
     await this.userRepository.save(newUser);
+
+    await this.auditLogger?.record({
+      actor: newUser,
+      action: "REGISTRO_CUENTA",
+      tableName: "users",
+      recordId: newUser.id,
+      details: `Auto-registro de licenciado: ${newUser.fullName} (${newUser.email}).`,
+    });
 
     return {
       user: newUser.toPublicJSON(),

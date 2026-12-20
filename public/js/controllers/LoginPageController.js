@@ -4,6 +4,12 @@ import { GreetingFormatter } from "../ui/GreetingFormatter.js";
 import { bindPasswordToggle } from "../ui/PasswordToggle.js";
 import { RecoveryModal } from "../ui/RecoveryModal.js";
 
+function resolvePostLoginPage(user) {
+  return user?.role === "administrador"
+    ? API_CONFIG.pages.admin
+    : API_CONFIG.pages.licenciado;
+}
+
 /**
  * Controlador de la vista de Inicio de Sesión (SRP + DIP).
  */
@@ -17,15 +23,15 @@ export class LoginPageController {
     const form = document.getElementById("login-form");
     if (!form) return;
 
-    // Si ya existe una sesión válida, redirigimos directamente a la pantalla post-login
+    // Si ya existe una sesión válida, redirigimos directamente al panel según el rol
     try {
       const activeUser = await this.authService.getCurrentUser();
       if (activeUser) {
-        window.location.replace(API_CONFIG.pages.development);
+        window.location.replace(resolvePostLoginPage(activeUser));
         return;
       }
     } catch {
-      // Token expirado o inválido; continuamos en la pantalla de login
+      // Token expirado, cuenta desactivada o inválido; continuamos en login
     }
 
     const emailInput = document.getElementById("email");
@@ -89,8 +95,9 @@ export class LoginPageController {
         const greeting = GreetingFormatter.formatWelcomeMessage(result.user);
         this.feedback.showBanner(`¡${greeting}! Redirigiendo...`, "success");
 
+        const targetPage = resolvePostLoginPage(result.user);
         window.setTimeout(() => {
-          window.location.href = API_CONFIG.pages.development;
+          window.location.href = targetPage;
         }, 450);
       } catch (error) {
         this.feedback.setLoading(submitBtn, false, {
@@ -137,6 +144,25 @@ export class LoginPageController {
       this.feedback.showBanner(
         "¡Cuenta creada con éxito! Ahora ingresa tu contraseña para iniciar sesión.",
         "success"
+      );
+      return;
+    }
+
+    const reason = params.get("reason");
+    if (reason === "inactivity") {
+      this.feedback.showBanner(
+        "Tu sesión se cerró automáticamente por inactividad. Inicia sesión nuevamente.",
+        "error"
+      );
+    } else if (reason === "deactivated") {
+      this.feedback.showBanner(
+        "Tu cuenta se encuentra desactivada. Contacta al administrador.",
+        "error"
+      );
+    } else if (reason === "expired") {
+      this.feedback.showBanner(
+        "Tu sesión ha expirado. Ingresa tus credenciales nuevamente.",
+        "error"
       );
     }
   }

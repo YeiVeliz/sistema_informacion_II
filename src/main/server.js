@@ -8,6 +8,7 @@ async function bootstrap() {
     await container.seedDemoUserIfEmpty();
   } else {
     await container.ensureAdminUser();
+    await container.ensureDefaultVaccines();
   }
 
   app.listen(config.port, () => {

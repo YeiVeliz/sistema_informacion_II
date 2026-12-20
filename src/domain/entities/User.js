@@ -27,6 +27,7 @@ export class User {
     email,
     role,
     gender = null,
+    active = true,
     passwordHash,
     createdAt = new Date().toISOString(),
   }) {
@@ -35,9 +36,11 @@ export class User {
     this.lastName = (lastName ?? "").trim();
     this.email = email.trim().toLowerCase();
     this.role = role;
-    this.gender = typeof gender === "string" && gender.trim()
-      ? gender.trim().toLowerCase()
-      : null;
+    this.gender =
+      typeof gender === "string" && gender.trim()
+        ? gender.trim().toLowerCase()
+        : null;
+    this.active = active !== false;
     this.passwordHash = passwordHash;
     this.createdAt = createdAt;
   }
@@ -58,6 +61,7 @@ export class User {
       email: this.email,
       role: this.role,
       gender: this.gender,
+      active: this.active,
       createdAt: this.createdAt,
     };
   }
@@ -73,6 +77,7 @@ export class User {
       email: this.email,
       role: this.role,
       gender: this.gender,
+      active: this.active,
       passwordHash: this.passwordHash,
       createdAt: this.createdAt,
     };

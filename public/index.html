@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Iniciar Sesión — Vacunikids</title>
+  <script>
+    (function(){try{var t=localStorage.getItem("vacunikids_theme");if(t==="dark"||t==="light"){document.documentElement.dataset.theme=t;}}catch(e){}})();
+  </script>
   <link rel="icon" href="/assets/img/logo-vacunikids.png" type="image/png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -14,6 +17,12 @@
   <link rel="stylesheet" href="/css/styles.css" />
 </head>
 <body>
+  <!-- Selector de modo claro / oscuro (azul rey) -->
+  <button type="button" class="theme-toggle-btn theme-toggle-floating" data-theme-toggle aria-label="Cambiar a modo oscuro">
+    <span class="theme-toggle-icon" data-theme-icon></span>
+    <span data-theme-label>Modo oscuro</span>
+  </button>
+
   <!-- Fondo decorativo luminoso en blanco y turquesa -->
   <div class="bg-decoration" aria-hidden="true">
     <div class="orb orb-1"></div>

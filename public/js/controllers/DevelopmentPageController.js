@@ -1,9 +1,11 @@
 import { API_CONFIG } from "../config/apiConfig.js";
 import { GreetingFormatter } from "../ui/GreetingFormatter.js";
+import { InactivityMonitor } from "../ui/InactivityMonitor.js";
 
 /**
  * Controlador de la vista post-login "Aún en desarrollo" (SRP + DIP).
- * Verifica la sesión activa contra el backend y muestra el saludo según rol y género.
+ * Redirige al personal de enfermería (Licenciado) a su módulo clínico
+ * y mantiene al administrador en el módulo en desarrollo con cierre por inactividad.
  */
 export class DevelopmentPageController {
   constructor({ authService }) {
@@ -17,10 +19,21 @@ export class DevelopmentPageController {
     const logoutBtn = document.getElementById("logout-btn");
     const contentEl = document.getElementById("dev-content");
 
+    let user;
     try {
-      const user = await this.authService.getCurrentUser();
+      user = await this.authService.getCurrentUser();
       if (!user) {
         window.location.replace(API_CONFIG.pages.login);
+        return;
+      }
+
+      if (user.role === "administrador") {
+        window.location.replace(API_CONFIG.pages.admin);
+        return;
+      }
+
+      if (user.role !== "administrador") {
+        window.location.replace(API_CONFIG.pages.licenciado);
         return;
       }
 
@@ -33,7 +46,18 @@ export class DevelopmentPageController {
       return;
     }
 
+    const inactivityMonitor = new InactivityMonitor({
+      timeoutMs: API_CONFIG.inactivityTimeoutMs,
+      warningMs: API_CONFIG.inactivityWarningMs,
+      onTimeout: async () => {
+        await this.authService.logout();
+        window.location.replace(`${API_CONFIG.pages.login}?reason=inactivity`);
+      },
+    });
+    inactivityMonitor.start();
+
     logoutBtn?.addEventListener("click", async () => {
+      inactivityMonitor.stop();
       logoutBtn.disabled = true;
       await this.authService.logout();
       window.location.replace(API_CONFIG.pages.login);
